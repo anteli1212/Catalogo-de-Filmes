@@ -1,0 +1,49 @@
+CREATE DATABASE filmesdb;
+
+/*drop DATABASE filmesdb;*/
+
+use filmesdb;
+
+CREATE TABLE user (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  password VARCHAR(100),
+  email VARCHAR(100),
+  typeUser ENUM('admin', 'comum'),
+  createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+  deletedAt DATETIME NULL
+);
+
+
+CREATE TABLE filmes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100),
+  genero VARCHAR(50),
+  diretor VARCHAR(50),
+  ano INT,
+  capa VARCHAR(255),
+  createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE assistidos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT,
+  filme_id INT,
+  data_assistido DATE,
+  deleted_at datetime null,
+  FOREIGN KEY (usuario_id) REFERENCES user(id),
+  FOREIGN KEY (filme_id) REFERENCES filmes(id)
+);
+
+create table generos(
+id INT AUTO_INCREMENT PRIMARY KEY,
+nome VARCHAR(100),
+createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+select * from assistidos;
+
+truncate table assistidos;
+
+select * from filmes
+where nome LIKE "%Batman%";
